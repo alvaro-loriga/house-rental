@@ -5,6 +5,7 @@ project_id = "javxrnhbhmyrqkwsujpp"
 [auth]
 # Address of the published app (Cloudflare Pages).
 site_url = "https://house-rental-bqr.pages.dev"
-additional_redirect_urls = ["http://localhost:5173"]
+# The GitHub Pages copy (fallback address) and local development.
+additional_redirect_urls = ["https://alvaro-loriga.github.io/house-rental/", "http://localhost:5173"]
 # Accounts are created only by an administrator in the Supabase dashboard.
 enable_signup = false

@@ -15,7 +15,9 @@
     "test:e2e": "playwright test",
     "test:all": "vitest run && playwright test",
     "gen:types": "supabase gen types typescript --linked > src/types/database.generated.ts",
-    "smoke:local": "node scripts/smoke-local.mjs"
+    "smoke:local": "node scripts/smoke-local.mjs",
+    "deploy:cloudflare": "npm run build && wrangler pages deploy dist --project-name house-rental --branch main",
+    "deploy:github": "node scripts/deploy-github-pages.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

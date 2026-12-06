@@ -111,6 +111,20 @@ another browser.
 
 The output is plain static files, so any static host with an SPA fallback works.
 
+### Fallback copy on GitHub Pages
+
+A second copy of the site is published at `https://<user>.github.io/<repository>/`, for when the
+Cloudflare address cannot be reached (some Spanish providers block ranges of Cloudflare addresses
+at times). It uses the same Supabase project, so both addresses show the same data.
+
+- `npm run deploy:cloudflare` builds and uploads the main site.
+- `npm run deploy:github` builds with the `/<repository>/` base path and pushes the result to the
+  `gh-pages` branch (`scripts/deploy-github-pages.mjs`).
+
+Neither runs automatically: after changing the app, run both so the two copies stay the same.
+GitHub Pages cannot send the security headers from `public/_headers`; the copy relies on the
+`noindex` meta tag in `index.html`.
+
 ## Limitations and what is not verified
 
 - **Deployed on 25 November 2026** to a hosted Supabase project (migrations via
