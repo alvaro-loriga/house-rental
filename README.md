@@ -73,6 +73,12 @@ Availability never depends on a job. To have the persisted `expired` status and 
 written promptly even when nobody uses the app, schedule (with `pg_cron`, as the owner):
 `select public.housekeeping_expire_holds();`
 
+### Receipts for another application (optional)
+
+`public.rental_receipts()` gives a separate login read-only access to payments, stay dates and
+property names, with no guest data. Create a user in *Authentication → Users* that is **not** a
+family member, then edit and run `supabase/receipts-reader.sql`. That user can do nothing else.
+
 ### Generated types
 
 `src/types/database.ts` is written by hand to match the migrations. With a linked project,

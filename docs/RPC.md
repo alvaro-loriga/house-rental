@@ -45,6 +45,12 @@ JSON object with context. The UI maps codes to `errors.<CODE>` in the dictionari
 | `remove_member` | `p_workspace_id`, `p_user_id` | `void` | admins |
 | `set_member_role` | `p_workspace_id`, `p_user_id`, `p_role` | `void` | admins |
 
+## Receipts for another application
+
+| Function | Arguments | Returns | Who |
+|---|---|---|---|
+| `rental_receipts` | none | `jsonb` `{ version, properties: [{ id, name }], payments: [{ id, property_id, date, amount, refund, voided, stay_start, stay_end, cancelled }] }` | users in `receipt_readers` only; `NOT_A_MEMBER` for everyone else, family members included |
+
 `is_workspace_member(uuid)` and `is_workspace_admin(uuid)` are helper predicates used by RLS.
 `housekeeping_expire_holds()` is not granted to API roles (owner / `pg_cron` only).
 
